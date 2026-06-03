@@ -43,7 +43,7 @@ function Format-LnavLogEntry
 }
 foreach ($log in $logTypes)
 {
-  $entries = Get-WinEvent -LogName $log.Name -MaxEvents 8000 | ForEach-Object {
+  $entries = Get-WinEvent -LogName $log.Name -MaxEvents 35000 | ForEach-Object {
     Format-LnavLogEntry $_
   }
   $entries | Set-Content -Path $log.File -Encoding UTF8
